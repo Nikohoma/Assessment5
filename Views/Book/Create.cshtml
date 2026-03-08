@@ -1,0 +1,38 @@
+﻿@model LibraryBookManagementSystem.Models.Book
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Add New Book</h2>
+
+    <div class="card shadow p-4">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input asp-for="Title" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Author</label>
+                <input asp-for="Author" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input asp-for="Price" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save
+            </button>
+
+            <a asp-action="List" class="btn btn-secondary">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

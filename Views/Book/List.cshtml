@@ -1,0 +1,45 @@
+﻿@model IEnumerable<LibraryBookManagementSystem.Models.Book>
+
+<h2 class="text-center mt-4">Library Books</h2>
+
+<div class="container mt-4">
+
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-success">Add New Book</a>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Book Id</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th style="width:180px">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.BookId</td>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>₹@book.Price</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@book.BookId" class="btn btn-info btn-sm">
+                            Details
+                        </a>
+
+                        <a asp-action="Delete" asp-route-id="@book.BookId" class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>
